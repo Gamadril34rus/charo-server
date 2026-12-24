@@ -32,5 +32,6 @@ jobs:
           push: true
           tags: |
             ghcr.io/gamadril34rus/charo-server:latest
+            ghcr.io/gamadril34rus/charo-server:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
