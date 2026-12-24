@@ -19,7 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping server
-        if: ${{ secrets.SERVER_URL != '' }}
+        env:
+          SERVER_URL: ${{ secrets.SERVER_URL }}
         run: |
-          curl -fsS --max-time 120 "${{ secrets.SERVER_URL }}/api/v1/health" \
+          if [ -z "$SERVER_URL" ]; then
+            echo "Секрет SERVER_URL не задан — keepalive выключен (см. README)"
+            exit 0
+          fi
+          curl -fsS --max-time 120 "$SERVER_URL/api/v1/health" \
             || echo "::warning::Сервер не ответил — проверьте, что он запущен на Render"
